@@ -83,6 +83,15 @@ fn configure_cc_build(build: &mut cc::Build) -> &mut cc::Build {
 }
 
 fn main() {
+    // Check that sameboy source tree is present
+    let sameboy_source_path = "./external/SameBoy/version.mk";
+    if !Path::new(&sameboy_source_path).exists() {
+        panic!(
+            "\nError: Couldn't find SameBoy source tree!\n\
+            Expected file '{}' not found.\n\
+            You may need to run \"git submodule update --init\".\n", sameboy_source_path);
+    }
+
     // Preprocess all header files
     let out_dir = PathBuf::from(env::var("OUT_DIR").unwrap());
     let sameboy_include_dir = out_dir.join("sameboy-include");
@@ -182,4 +191,3 @@ fn main() {
     constants.flush()
         .expect("Failed to write constants");
 }
-
